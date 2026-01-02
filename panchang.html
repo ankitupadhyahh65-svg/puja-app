@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Panchang - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .panchang-container {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #fff;
+            text-align: center;
+        }
+
+        .date-header {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .panchang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .panchang-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .panchang-box:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-title {
+            font-family: 'Cinzel Decorative', cursive;
+            color: #ffd700;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .label {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .value {
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">&#8592; Back</button>
+            <h1>Daily Panchang</h1>
+        </header>
+
+        <div class="panchang-container">
+            <div id="currentDate" class="date-header"></div>
+
+            <div class="panchang-grid">
+                <!-- Solar/Lunar Details -->
+                <div class="panchang-box">
+                    <div class="box-title">Sun & Moon</div>
+                    <div class="detail-row"><span class="label">Sunrise:</span> <span class="value" id="sunrise">06:45
+                            AM</span></div>
+                    <div class="detail-row"><span class="label">Sunset:</span> <span class="value" id="sunset">05:30
+                            PM</span></div>
+                    <div class="detail-row"><span class="label">Moonrise:</span> <span class="value" id="moonrise">08:15
+                            PM</span></div>
+                    <div class="detail-row"><span class="label">Moonset:</span> <span class="value" id="moonset">09:10
+                            AM</span></div>
+                </div>
+
+                <!-- Core Panchang -->
+                <div class="panchang-box">
+                    <div class="box-title">Panchang Elements</div>
+                    <div class="detail-row"><span class="label">Tithi:</span> <span class="value"
+                            id="tithi">Loading...</span></div>
+                    <div class="detail-row"><span class="label">Nakshatra:</span> <span class="value"
+                            id="nakshatra">Loading...</span></div>
+                    <div class="detail-row"><span class="label">Yog:</span> <span class="value" id="yog">Siddha</span>
+                    </div>
+                    <div class="detail-row"><span class="label">Karan:</span> <span class="value" id="karan">Bava</span>
+                    </div>
+                    <div class="detail-row"><span class="label">Paksha:</span> <span class="value"
+                            id="paksha">Loading...</span></div>
+                </div>
+
+                <!-- Hindu Calendar -->
+                <div class="panchang-box">
+                    <div class="box-title">Hindu Calendar</div>
+                    <div class="detail-row"><span class="label">Vikram Samvat:</span> <span class="value"
+                            id="vikramSamvat">2081</span></div>
+                    <div class="detail-row"><span class="label">Shaka Samvat:</span> <span class="value"
+                            id="shakaSamvat">1946</span></div>
+                    <div class="detail-row"><span class="label">Ritu (Season):</span> <span class="value"
+                            id="ritu">Shishir</span></div>
+                    <div class="detail-row"><span class="label">Ayana:</span> <span class="value"
+                            id="ayana">Dakshinayana</span></div>
+                </div>
+
+                <!-- Auspicious/Inauspicious Timings -->
+                <div class="panchang-box">
+                    <div class="box-title">Timings</div>
+                    <div class="detail-row"><span class="label" style="color: #ff6b6b">Rahu Kaal:</span> <span
+                            class="value">09:00 AM - 10:30 AM</span></div>
+                    <div class="detail-row"><span class="label" style="color: #ff6b6b">Yamaganda:</span> <span
+                            class="value">01:30 PM - 03:00 PM</span></div>
+                    <div class="detail-row"><span class="label" style="color: #4cd137">Abhijit Muhurat:</span> <span
+                            class="value">11:45 AM - 12:30 PM</span></div>
+                    <div class="detail-row"><span class="label" style="color: #4cd137">Amrit Kaal:</span> <span
+                            class="value">02:15 PM - 03:45 PM</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const date = new Date();
+            document.getElementById('currentDate').textContent = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Simulated Calculation Logic (Seeds based on date)
+            const dateString = date.toDateString();
+            let dateHash = 0;
+            for (let i = 0; i < dateString.length; i++) {
+                dateHash = ((dateHash << 5) - dateHash) + dateString.charCodeAt(i);
+                dateHash = dateHash & dateHash;
+            }
+
+            const tithis = ["Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima", "Amavasya"];
+            const nakshatras = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashirsha", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati"];
+            const pakhsas = ["Shukla Paksha", "Krishna Paksha"];
+            const yogs = ["Vishkumbha", "Priti", "Ayushman", "Saubhagya", "Sobhana", "Atiganda", "Sukarma", "Dhriti", "Shoola", "Ganda"];
+            const karans = ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"];
+
+            const getSeededItem = (array, offset = 0) => array[Math.abs((dateHash + offset) % array.length)];
+
+            document.getElementById('tithi').textContent = getSeededItem(tithis);
+            document.getElementById('nakshatra').textContent = getSeededItem(nakshatras, 5);
+            document.getElementById('paksha').textContent = getSeededItem(pakhsas, 10);
+            document.getElementById('yog').textContent = getSeededItem(yogs, 15);
+            document.getElementById('karan').textContent = getSeededItem(karans, 20);
+
+            // Dynamic timings based on simple offsets (simulation)
+            const baseSunrise = 6 * 60 + 45; // 06:45 AM in minutes
+            const offset = (date.getDate() % 10) - 5; // Variation
+
+            const formatTime = (minutes) => {
+                const h = Math.floor(minutes / 60);
+                const m = minutes % 60;
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                const showH = h > 12 ? h - 12 : h;
+                return `${showH.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
+            };
+
+            document.getElementById('sunrise').textContent = formatTime(baseSunrise + offset);
+            document.getElementById('sunset').textContent = formatTime(17 * 60 + 30 + offset); // 5:30 PM
+
+        });
+    </script>
+</body>
+
+</html>

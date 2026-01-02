@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Horoscope - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .zodiac-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: #ffd700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1;
+        }
+
+        .zodiac-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .zodiac-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .zodiac-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .zodiac-dates {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">&#8592; Back</button>
+            <h1>Today's Horoscope</h1>
+        </header>
+
+        <div class="zodiac-grid">
+            <div class="zodiac-card" onclick="openHoroscope('Aries')">
+                <div class="zodiac-icon">♈</div>
+                <div class="zodiac-name">Aries</div>
+                <div class="zodiac-dates">Mar 21 - Apr 19</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Taurus')">
+                <div class="zodiac-icon">♉</div>
+                <div class="zodiac-name">Taurus</div>
+                <div class="zodiac-dates">Apr 20 - May 20</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Gemini')">
+                <div class="zodiac-icon">♊</div>
+                <div class="zodiac-name">Gemini</div>
+                <div class="zodiac-dates">May 21 - Jun 20</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Cancer')">
+                <div class="zodiac-icon">♋</div>
+                <div class="zodiac-name">Cancer</div>
+                <div class="zodiac-dates">Jun 21 - Jul 22</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Leo')">
+                <div class="zodiac-icon">♌</div>
+                <div class="zodiac-name">Leo</div>
+                <div class="zodiac-dates">Jul 23 - Aug 22</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Virgo')">
+                <div class="zodiac-icon">♍</div>
+                <div class="zodiac-name">Virgo</div>
+                <div class="zodiac-dates">Aug 23 - Sep 22</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Libra')">
+                <div class="zodiac-icon">♎</div>
+                <div class="zodiac-name">Libra</div>
+                <div class="zodiac-dates">Sep 23 - Oct 22</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Scorpio')">
+                <div class="zodiac-icon">♏</div>
+                <div class="zodiac-name">Scorpio</div>
+                <div class="zodiac-dates">Oct 23 - Nov 21</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Sagittarius')">
+                <div class="zodiac-icon">♐</div>
+                <div class="zodiac-name">Sagittarius</div>
+                <div class="zodiac-dates">Nov 22 - Dec 21</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Capricorn')">
+                <div class="zodiac-icon">♑</div>
+                <div class="zodiac-name">Capricorn</div>
+                <div class="zodiac-dates">Dec 22 - Jan 19</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Aquarius')">
+                <div class="zodiac-icon">♒</div>
+                <div class="zodiac-name">Aquarius</div>
+                <div class="zodiac-dates">Jan 20 - Feb 18</div>
+            </div>
+            <div class="zodiac-card" onclick="openHoroscope('Pisces')">
+                <div class="zodiac-icon">♓</div>
+                <div class="zodiac-name">Pisces</div>
+                <div class="zodiac-dates">Feb 19 - Mar 20</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function openHoroscope(sign) {
+            window.location.href = `viewer.html?type=horoscope&name=${encodeURIComponent(sign)}`;
+        }
+    </script>
+</body>
+
+</html>

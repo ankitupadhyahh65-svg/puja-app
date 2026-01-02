@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share App - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        .qr-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .qr-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .qr-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 10px;
+            border: 2px solid var(--primary-gold);
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .share-text {
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-family: 'Cinzel Decorative', cursive;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .url-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: var(--secondary-saffron);
+            font-family: monospace;
+            margin-top: 1rem;
+            word-break: break-all;
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+            <h1>Share App</h1>
+        </header>
+
+        <div class="qr-container">
+            <div class="qr-card">
+                <p class="share-text">Scan to Share Divine Blessings</p>
+                <img id="qrImage" class="qr-image" src="" alt="QR Code">
+                <div class="url-display" id="urlDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get current URL, or fallback to a fixed one if serving from file system
+            let currentUrl = window.location.href;
+
+            // If running from file system, the URL might be a file path which isn't useful for QR scanning context 
+            // usually. However, as per user request to "make a qr code of this website", 
+            // we will use the current HREF. If the user intends to share a live link, 
+            // they would be visiting the live link. 
+            // For file:// URLs, it generates a QR code for that file path.
+
+            // Just for better UX, if it's really long file path, it's still what they asked for.
+
+            const qrImage = document.getElementById('qrImage');
+            const urlDisplay = document.getElementById('urlDisplay');
+
+            // Using qrserver API for generating QR code
+            // Size 250x250
+            const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}`;
+
+            qrImage.src = apiUrl;
+            urlDisplay.textContent = currentUrl;
+        });
+    </script>
+</body>
+
+</html>

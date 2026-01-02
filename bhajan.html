@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhajan Sangrah - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">&#8592; Back</button>
+            <h1>Bhajan Sangrah</h1>
+        </header>
+
+        <div class="aarti-list-container">
+            <div class="aarti-item" onclick="openBhajan('Achutam Keshavam')">1. Achutam Keshavam</div>
+            <div class="aarti-item" onclick="openBhajan('Raghupati Raghav Raja Ram')">2. Raghupati Raghav Raja Ram</div>
+            <div class="aarti-item" onclick="openBhajan('Hare Krishna Hare Rama')">3. Hare Krishna Hare Rama</div>
+            <div class="aarti-item" onclick="openBhajan('Shri Krishna Govind Hare Murari')">4. Shri Krishna Govind Hare
+                Murari</div>
+            <div class="aarti-item" onclick="openBhajan('Vaishnav Jan To')">5. Vaishnav Jan To</div>
+            <div class="aarti-item" onclick="openBhajan('Hey Ram')">6. Hey Ram</div>
+            <div class="aarti-item" onclick="openBhajan('Payoji Maine Ram Ratan')">7. Payoji Maine Ram Ratan</div>
+            <div class="aarti-item" onclick="openBhajan('Bhaja Govindam')">8. Bhaja Govindam</div>
+            <div class="aarti-item" onclick="openBhajan('Radhe Radhe Japa Karo')">9. Radhe Radhe Japa Karo</div>
+            <div class="aarti-item" onclick="openBhajan('Yashomati Maiya Se')">10. Yashomati Maiya Se</div>
+            <div class="aarti-item" onclick="openBhajan('Kabhi Ram Banke Kabhi Shyam Banke')">11. Kabhi Ram Banke Kabhi
+                Shyam Banke</div>
+            <div class="aarti-item" onclick="openBhajan('Mera Aapki Kripa Se')">12. Mera Aapki Kripa Se</div>
+            <div class="aarti-item" onclick="openBhajan('Sita Ram Sita Ram')">13. Sita Ram Sita Ram</div>
+            <div class="aarti-item" onclick="openBhajan('Man Mein Ram Basale')">14. Man Mein Ram Basale</div>
+            <div class="aarti-item" onclick="openBhajan('Hari Bol Hari Bol')">15. Hari Bol Hari Bol</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function openBhajan(name) {
+            // Using 'bhajan' type param to distinguish
+            window.location.href = `viewer.html?type=bhajan&name=${encodeURIComponent(name)}`;
+        }
+    </script>
+</body>
+
+</html>

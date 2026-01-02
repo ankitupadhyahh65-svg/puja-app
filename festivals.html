@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Calendar - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .festivals-container {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #fff;
+        }
+
+        .controls-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .year-select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid gold;
+            color: gold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .year-select option {
+            background: #333;
+            color: white;
+        }
+
+        .festival-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.3s ease, background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .festival-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .date-box {
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+            padding: 10px 15px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .date-day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            line-height: 1;
+        }
+
+        .date-month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .festival-info {
+            flex-grow: 1;
+            padding-left: 20px;
+        }
+
+        .festival-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px rgba(255, 153, 51, 0.5);
+        }
+
+        .festival-day {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.location.href='index.html'">&#8592; Back</button>
+            <h1>Hindu Festivals</h1>
+        </header>
+
+        <div class="festivals-container">
+            <div class="controls-container">
+                <span style="font-family: 'Poppins'; font-weight: 600;">Select Year:</span>
+                <select id="yearSelect" class="year-select" onchange="renderFestivals()">
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+
+            <div id="festivalList">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const festivalData = {
+            "2025": [
+                { date: "2025-01-14", name: "Makar Sankranti / Pongal" },
+                { date: "2025-02-02", name: "Vasant Panchami" },
+                { date: "2025-02-26", name: "Mahashivratri" },
+                { date: "2025-03-14", name: "Holi" },
+                { date: "2025-04-06", name: "Rama Navami" },
+                { date: "2025-04-12", name: "Hanuman Jayanti" },
+                { date: "2025-08-09", name: "Raksha Bandhan" },
+                { date: "2025-08-16", name: "Janmashtami" },
+                { date: "2025-08-27", name: "Ganesh Chaturthi" },
+                { date: "2025-10-02", name: "Dussehra (Vijayadashami)" },
+                { date: "2025-10-20", name: "Diwali (Deepavali)" }
+            ],
+            "2026": [
+                { date: "2026-01-14", name: "Makar Sankranti / Pongal" },
+                { date: "2026-01-23", name: "Vasant Panchami" },
+                { date: "2026-02-15", name: "Mahashivratri" },
+                { date: "2026-03-03", name: "Holi" },
+                { date: "2026-03-27", name: "Rama Navami" },
+                { date: "2026-04-01", name: "Hanuman Jayanti" },
+                { date: "2026-08-28", name: "Raksha Bandhan" },
+                { date: "2026-09-04", name: "Janmashtami" },
+                { date: "2026-09-14", name: "Ganesh Chaturthi" },
+                { date: "2026-10-21", name: "Dussehra (Vijayadashami)" },
+                { date: "2026-11-08", name: "Diwali (Deepavali)" }
+            ],
+            "2027": [
+                { date: "2027-01-15", name: "Makar Sankranti / Pongal" },
+                { date: "2027-02-11", name: "Vasant Panchami" },
+                { date: "2027-03-06", name: "Mahashivratri" },
+                { date: "2027-03-22", name: "Holi" },
+                { date: "2027-04-15", name: "Rama Navami" },
+                { date: "2027-04-20", name: "Hanuman Jayanti" },
+                { date: "2027-08-17", name: "Raksha Bandhan" },
+                { date: "2027-08-24", name: "Janmashtami" },
+                { date: "2027-09-03", name: "Ganesh Chaturthi" },
+                { date: "2027-10-10", name: "Dussehra (Vijayadashami)" },
+                { date: "2027-10-29", name: "Diwali (Deepavali)" }
+            ]
+        };
+
+        function renderFestivals() {
+            const year = document.getElementById('yearSelect').value;
+            const listContainer = document.getElementById('festivalList');
+            const festivals = festivalData[year] || [];
+
+            listContainer.innerHTML = '';
+
+            if (festivals.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center; margin-top: 20px;">No data available for this year.</p>';
+                return;
+            }
+
+            festivals.forEach(fest => {
+                const dateObj = new Date(fest.date);
+                const day = dateObj.getDate().toString().padStart(2, '0');
+                const month = dateObj.toLocaleString('default', { month: 'short' });
+                const weekday = dateObj.toLocaleString('default', { weekday: 'long' });
+
+                const card = document.createElement('div');
+                card.className = 'festival-card';
+                card.innerHTML = `
+                    <div class="date-box">
+                        <div class="date-day">${day}</div>
+                        <div class="date-month">${month}</div>
+                    </div>
+                    <div class="festival-info">
+                        <div class="festival-name">${fest.name}</div>
+                        <div class="festival-day">${weekday}</div>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // Initialize with default year or current year if available
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentYear = new Date().getFullYear().toString();
+            const yearSelect = document.getElementById('yearSelect');
+
+            if (festivalData[currentYear]) {
+                yearSelect.value = currentYear;
+            } else {
+                yearSelect.value = "2025"; // Fallback
+            }
+
+            renderFestivals();
+        });
+    </script>
+</body>
+
+</html>

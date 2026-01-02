@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarti Viewer - Divine Puja</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        .lyrics-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .lyrics-column {
+            background: rgba(255, 255, 255, 0.08);
+            /* Slightly more transparent */
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            color: #fff;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            white-space: pre-wrap;
+            /* Preserve line breaks */
+            line-height: 1.8;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lyrics-column h2 {
+            color: var(--secondary-saffron);
+            font-family: 'Cinzel Decorative', cursive;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .lyrics-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="page-container">
+        <header class="page-header">
+            <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+            <h1 id="aartiTitle">Aarti Title</h1>
+        </header>
+
+        <div class="lyrics-container">
+            <div class="lyrics-column">
+                <h2>Hindi</h2>
+                <div id="hindiText">Loading...</div>
+            </div>
+            <div class="lyrics-column">
+                <h2>Hinglish</h2>
+                <div id="hinglishText">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="aarti_content.js"></script>
+    <script src="bhajan_content.js"></script>
+    <script src="horoscope_content.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type') || 'aarti';
+            const name = urlParams.get('name') || urlParams.get('aarti');
+
+            if (name) {
+                let content;
+                if (type === 'bhajan') {
+                    content = getBhajanContent(name);
+                } else if (type === 'horoscope') {
+                    content = getHoroscope(name);
+                } else {
+                    content = getAartiContent(name);
+                }
+
+                document.getElementById('aartiTitle').textContent = content.title;
+
+                const hindiContainer = document.getElementById('hindiText');
+                const hinglishContainer = document.getElementById('hinglishText');
+
+                if (content.isHoroscope) {
+                    // Custom layout for Horoscope
+                    hindiContainer.style.whiteSpace = 'normal';
+                    hindiContainer.innerHTML = `
+                        <h3 style="color: #ffd700; border-bottom: 1px solid rgba(255,215,0,0.3); padding-bottom: 10px; margin-bottom: 20px;">${content.date}</h3>
+                        <p style="font-size: 1.1rem; line-height: 1.6;">${content.prediction}</p>
+                        <br>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-top: 20px;">
+                            <p><strong>Lucky Color:</strong> <span style="color: ${content.luckyColor.toLowerCase()}">${content.luckyColor}</span></p>
+                            <p><strong>Lucky Number:</strong> ${content.luckyNumber}</p>
+                        </div>
+                    `;
+
+                    // Show Panchang in the second column (usually Hinglish)
+                    hinglishContainer.style.display = 'block';
+                    hinglishContainer.style.whiteSpace = 'normal';
+                    hinglishContainer.innerHTML = `
+                        <h3 style="color: #ffd700; border-bottom: 1px solid rgba(255,215,0,0.3); padding-bottom: 10px; margin-bottom: 20px;">Daily Panchang</h3>
+                        <div style="font-size: 1.1rem; line-height: 1.8;">
+                            <p><strong>Day:</strong> ${content.panchang.day}</p>
+                            <p><strong>Tithi:</strong> ${content.panchang.tithi}</p>
+                            <p><strong>Paksha:</strong> ${content.panchang.paksha}</p>
+                            <p><strong>Nakshatra:</strong> ${content.panchang.nakshatra}</p>
+                            <p><strong>Vikram Samvat:</strong> ${content.panchang.samvat}</p>
+                        </div>
+                    `;
+
+                    // Reset grid layout to side-by-side or stacked depending on screen
+                    hindiContainer.parentElement.style.gridTemplateColumns = '';
+                    hindiContainer.parentElement.style.maxWidth = '';
+                    hindiContainer.parentElement.style.margin = '';
+                } else {
+                    // Standard Aarti/Bhajan layout
+                    hindiContainer.style.whiteSpace = 'pre-wrap'; // Restore pre-wrap
+                    hinglishContainer.style.whiteSpace = 'pre-wrap';
+                    hinglishContainer.style.display = 'block';
+
+                    hindiContainer.textContent = content.hindi;
+                    hinglishContainer.textContent = content.hinglish;
+                }
+            } else {
+                document.getElementById('aartiTitle').textContent = "Select Item";
+                document.getElementById('hindiText').textContent = "Please return to the list and select an item.";
+                document.getElementById('hinglishText').textContent = "";
+            }
+        });
+    </script>
+</body>
+
+</html>
